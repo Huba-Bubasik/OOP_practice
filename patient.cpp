@@ -54,4 +54,13 @@ std::istream& operator>>(std::istream& in, Patient& p) {
     in >> p.id >> p.surname >> p.name >> p.patronymic
         >> p.address >> p.phone >> p.medicalCardNumber >> p.diagnosis;
     return in;
+    std::ostream& operator<<(std::ostream& out, const Patient& p) {
+        out << "ID: " << p.id
+            << " | ПІБ: " << p.surname << " " << p.name << " " << p.patronymic
+            << " | Адреса: " << p.address
+            << " | Тел.: " << p.phone
+            << " | Медкарта №" << p.medicalCardNumber
+            << " | Діагноз: " << p.diagnosis;
+        return out;
+    }
 }
