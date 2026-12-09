@@ -15,6 +15,14 @@ private:
     std::string diagnosis;
 
 public:
+    Patient();
+    Patient(int id, const std::string& surname, const std::string& name,
+            const std::string& patronymic, const std::string& address,
+            const std::string& phone, int medicalCardNumber,
+            const std::string& diagnosis);
+    Patient(const Patient& other);
+    ~Patient();
+
     int getId() const;
     std::string getSurname() const;
     std::string getName() const;

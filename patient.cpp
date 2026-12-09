@@ -1,6 +1,34 @@
 #include "patient.h"
 #include <iostream>
 
+Patient::Patient()
+    : id(0), surname("Не вказано"), name("Не вказано"), patronymic("Не вказано"),
+    address("Не вказано"), phone("Не вказано"), medicalCardNumber(0),
+    diagnosis("Не визначено") {
+    std::cout << "[Викликано конструктор за замовчуванням]\n";
+}
+
+Patient::Patient(int id, const std::string& surname, const std::string& name,
+                 const std::string& patronymic, const std::string& address,
+                 const std::string& phone, int medicalCardNumber,
+                 const std::string& diagnosis)
+    : id(id), surname(surname), name(name), patronymic(patronymic),
+    address(address), phone(phone), medicalCardNumber(medicalCardNumber),
+    diagnosis(diagnosis) {
+    std::cout << "[Викликано параметризований конструктор]\n";
+}
+
+Patient::Patient(const Patient& other)
+    : id(other.id), surname(other.surname), name(other.name),
+    patronymic(other.patronymic), address(other.address), phone(other.phone),
+    medicalCardNumber(other.medicalCardNumber), diagnosis(other.diagnosis) {
+    std::cout << "[Викликано конструктор копіювання]\n";
+}
+
+Patient::~Patient() {
+    std::cout << "[Викликано деструктор для пацієнта ID=" << id << "]\n";
+}
+
 int Patient::getId() const { return id; }
 std::string Patient::getSurname() const { return surname; }
 std::string Patient::getName() const { return name; }
