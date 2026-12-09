@@ -47,6 +47,7 @@ public:
     // Перевантаження оператора зчитування з потоку
     friend std::istream& operator>>(std::istream& in, Patient& p);
     friend std::ostream& operator<<(std::ostream& out, const Patient& p);
+    bool operator==(const Patient& other) const;
 };
 
 #endif // PATIENT_H
