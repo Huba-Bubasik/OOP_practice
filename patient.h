@@ -1,6 +1,7 @@
 #ifndef PATIENT_H
 #define PATIENT_H
 
+#include <iostream>
 #include <string>
 
 class Patient {
@@ -42,6 +43,9 @@ public:
     void setDiagnosis(const std::string& diagnosis);
 
     void displayInfo() const;
+
+    // Перевантаження оператора зчитування з потоку
+    friend std::istream& operator>>(std::istream& in, Patient& p);
 };
 
 #endif // PATIENT_H

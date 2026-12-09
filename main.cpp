@@ -1,18 +1,17 @@
 #include <iostream>
+#include <windows.h>
 #include "patient.h"
 
 int main() {
-    Patient p1;
-    p1.displayInfo();
+    SetConsoleCP(65001);
+    SetConsoleOutputCP(65001);
 
-    Patient p2(101, "Коваленко", "Олександр", "Ігорович",
-               "м. Тернопіль, вул. Руська, 15", "+380671234567",
-               4589, "Гострий бронхіт");
-    p2.displayInfo();
+    Patient object1, object2, object3;
+    std::cin >> object1 >> object2 >> object3;
 
-    Patient p3(p2);
-    p3.setId(102);
-    p3.displayInfo();
+    object1.displayInfo();
+    object2.displayInfo();
+    object3.displayInfo();
 
     return 0;
 }

@@ -4,9 +4,7 @@
 Patient::Patient()
     : id(0), surname("Не вказано"), name("Не вказано"), patronymic("Не вказано"),
     address("Не вказано"), phone("Не вказано"), medicalCardNumber(0),
-    diagnosis("Не визначено") {
-    std::cout << "[Викликано конструктор за замовчуванням]\n";
-}
+    diagnosis("Не визначено") {}
 
 Patient::Patient(int id, const std::string& surname, const std::string& name,
                  const std::string& patronymic, const std::string& address,
@@ -14,20 +12,14 @@ Patient::Patient(int id, const std::string& surname, const std::string& name,
                  const std::string& diagnosis)
     : id(id), surname(surname), name(name), patronymic(patronymic),
     address(address), phone(phone), medicalCardNumber(medicalCardNumber),
-    diagnosis(diagnosis) {
-    std::cout << "[Викликано параметризований конструктор]\n";
-}
+    diagnosis(diagnosis) {}
 
 Patient::Patient(const Patient& other)
     : id(other.id), surname(other.surname), name(other.name),
     patronymic(other.patronymic), address(other.address), phone(other.phone),
-    medicalCardNumber(other.medicalCardNumber), diagnosis(other.diagnosis) {
-    std::cout << "[Викликано конструктор копіювання]\n";
-}
+    medicalCardNumber(other.medicalCardNumber), diagnosis(other.diagnosis) {}
 
-Patient::~Patient() {
-    std::cout << "[Викликано деструктор для пацієнта ID=" << id << "]\n";
-}
+Patient::~Patient() {}
 
 int Patient::getId() const { return id; }
 std::string Patient::getSurname() const { return surname; }
@@ -55,4 +47,11 @@ void Patient::displayInfo() const {
               << "Номер медичної карти: " << medicalCardNumber << "\n"
               << "Діагноз: " << diagnosis << "\n"
               << "----------------------------------------\n";
+}
+
+std::istream& operator>>(std::istream& in, Patient& p) {
+    std::cout << "Введіть дані пацієнта (ID Прізвище Ім'я По_батькові Адреса Телефон Медкарта Діагноз):\n";
+    in >> p.id >> p.surname >> p.name >> p.patronymic
+        >> p.address >> p.phone >> p.medicalCardNumber >> p.diagnosis;
+    return in;
 }
