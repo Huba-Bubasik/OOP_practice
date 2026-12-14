@@ -25,7 +25,9 @@ public:
     void setMedicalCardNumber(int medicalCardNumber);
     void setDiagnosis(const std::string& diagnosis);
 
+    void inputFromConsole() override;
     void displayInfo() const override;
+    void showAction() const override;
 
     friend std::istream& operator>>(std::istream& in, Patient& p);
     friend std::ostream& operator<<(std::ostream& out, const Patient& p);

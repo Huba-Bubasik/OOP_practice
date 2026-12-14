@@ -34,7 +34,11 @@ public:
     void setAddress(const std::string& address);
     void setPhone(const std::string& phone);
 
+    virtual void inputFromConsole();
     virtual void displayInfo() const;
+
+    // Суто віртуальний метод (робить клас абстрактним та поліморфним)
+    virtual void showAction() const = 0;
 };
 
 #endif // PERSON_H

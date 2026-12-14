@@ -23,12 +23,26 @@ std::string Patient::getDiagnosis() const { return diagnosis; }
 void Patient::setMedicalCardNumber(int medicalCardNumber) { this->medicalCardNumber = medicalCardNumber; }
 void Patient::setDiagnosis(const std::string& diagnosis) { this->diagnosis = diagnosis; }
 
+void Patient::inputFromConsole() {
+    Person::inputFromConsole();
+    std::cout << "Введіть номер медичної карти: ";
+    std::cin >> medicalCardNumber;
+    std::cout << "Введіть діагноз (без пробілів): ";
+    std::cin >> diagnosis;
+}
+
 void Patient::displayInfo() const {
     std::cout << "[Пацієнт]\n";
     Person::displayInfo();
     std::cout << "Номер медичної карти: " << medicalCardNumber << "\n"
               << "Діагноз: " << diagnosis << "\n"
               << "----------------------------------------\n";
+}
+
+void Patient::showAction() const {
+    std::cout << "Пацієнт " << surname << " " << name
+              << " (медкарта №" << medicalCardNumber
+              << ") проходить лікування за діагнозом: " << diagnosis << ".\n";
 }
 
 std::istream& operator>>(std::istream& in, Patient& p) {

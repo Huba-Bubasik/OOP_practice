@@ -31,6 +31,21 @@ void Person::setPatronymic(const std::string& patronymic) { this->patronymic = p
 void Person::setAddress(const std::string& address) { this->address = address; }
 void Person::setPhone(const std::string& phone) { this->phone = phone; }
 
+void Person::inputFromConsole() {
+    std::cout << "Введіть ID: ";
+    std::cin >> id;
+    std::cout << "Введіть прізвище: ";
+    std::cin >> surname;
+    std::cout << "Введіть ім'я: ";
+    std::cin >> name;
+    std::cout << "Введіть по батькові: ";
+    std::cin >> patronymic;
+    std::cout << "Введіть адресу (без пробілів): ";
+    std::cin >> address;
+    std::cout << "Введіть телефон: ";
+    std::cin >> phone;
+}
+
 void Person::displayInfo() const {
     std::cout << "ID: " << id << "\n"
               << "ПІБ: " << surname << " " << name << " " << patronymic << "\n"
