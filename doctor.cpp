@@ -30,3 +30,15 @@ void Doctor::displayInfo() const {
               << "Стаж роботи (років): " << workExperience << "\n"
               << "----------------------------------------\n";
 }
+void Doctor::inputFromConsole() {
+    Person::inputFromConsole();
+    std::cout << "Введіть спеціалізацію: ";
+    std::getline(std::cin >> std::ws, specialization);
+    std::cout << "Введіть стаж роботи (років): ";
+    std::cin >> workExperience;
+}
+
+void Doctor::showAction() const {
+    std::cout << "Лікар (" << specialization << ", стаж: " << workExperience
+              << " р.) проводить огляд та лікування пацієнтів." << std::endl;
+}

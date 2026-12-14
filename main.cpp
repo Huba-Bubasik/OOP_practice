@@ -1,31 +1,70 @@
 #include <iostream>
 #include <windows.h>
+#include "person.h"
 #include "patient.h"
 #include "doctor.h"
+
+int showMenu() {
+    int choice = 0;
+    while (true) {
+        std::cout << "Оберіть тип об'єкта для створення:\n"
+                  << "1 - Пацієнт (Patient)\n"
+                  << "2 - Лікар (Doctor)\n"
+                  << "Ваш вибір: ";
+
+        if (std::cin >> choice && (choice == 1 || choice == 2)) {
+            return choice;
+        }
+
+        if (std::cin.eof()) {
+            return 0;
+        }
+
+        std::cout << "Некоректний вибір! Введіть 1 або 2.\n";
+        std::cin.clear();
+        std::cin.ignore(10000, '\n');
+    }
+}
 
 int main() {
     SetConsoleCP(65001);
     SetConsoleOutputCP(65001);
 
-    std::cout << "=== Перевірка похідного класу Patient ===\n";
-    Patient p1(101, "Коваленко", "Олександр", "Ігорович",
-               "м. Тернопіль, вул. Руська, 15", "+380671234567",
-               4589, "Гострий бронхіт");
-    Patient p2(102, "Шевченко", "Марія", "Олегівна",
-               "м. Тернопіль, пр-т Злуки, 8", "+380975554433",
-               4612, "Ангіна");
-    p1.displayInfo();
-    p2.displayInfo();
+    const int SIZE = 3;
+    Person* people[SIZE] = { nullptr };
 
-    std::cout << "=== Перевірка похідного класу Doctor ===\n";
-    Doctor d1(201, "Мельник", "Тарас", "Васильович",
-              "м. Тернопіль, вул. Степана Бандери, 42", "+380679876543",
-              "Хірург", 12);
-    Doctor d2(202, "Бойко", "Олена", "Петрівна",
-              "м. Тернопіль, вул. Київська, 10", "+380501112233",
-              "Терапевт", 8);
-    d1.displayInfo();
-    d2.displayInfo();
+    std::cout << "=== Заповнення масиву об'єктів (" << SIZE << " елементи) ===\n";
+
+    for (int i = 0; i < SIZE; ++i) {
+        std::cout << "\n--- Елемент №" << (i + 1) << " ---\n";
+
+        int choice = showMenu();
+        if (choice == 0) {
+            for (int j = 0; j < i; ++j) {
+                delete people[j];
+            }
+            return 0;
+        }
+
+        if (choice == 1) {
+            people[i] = new Patient();
+        } else {
+            people[i] = new Doctor();
+        }
+
+        people[i]->inputFromConsole();
+    }
+
+    std::cout << "\n=== Інформація про створені об'єкти ===\n";
+    for (int i = 0; i < SIZE; ++i) {
+        std::cout << "\n--- Об'єкт №" << (i + 1) << " ---\n";
+        people[i]->displayInfo();
+        people[i]->showAction();
+    }
+
+    for (int i = 0; i < SIZE; ++i) {
+        delete people[i];
+    }
 
     return 0;
 }

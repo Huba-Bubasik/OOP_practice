@@ -1,46 +1,32 @@
-#include "doctor.h"
-#include <iostream>
+#pragma once
+#include <string>
+#include "person.h"
 
-Doctor::Doctor()
-    : Person(), specialization("Не визначено"), workExperience(0) {}
+class Doctor : public Person {
+private:
+    std::string specialization;
+    int workExperience;
 
-Doctor::Doctor(int id, const std::string& surname, const std::string& name,
-               const std::string& patronymic, const std::string& address,
-               const std::string& phone, const std::string& specialization,
-               int workExperience)
-    : Person(id, surname, name, patronymic, address, phone),
-    specialization(specialization), workExperience(workExperience) {}
+public:
+    Doctor();
+    Doctor(int id,
+           const std::string& surname,
+           const std::string& name,
+           const std::string& patronymic,
+           const std::string& birthDate,
+           const std::string& phone,
+           const std::string& specialization,
+           int workExperience);
+    Doctor(const Doctor& other);
+    ~Doctor();
 
-Doctor::Doctor(const Doctor& other)
-    : Person(other), specialization(other.specialization),
-    workExperience(other.workExperience) {}
+    std::string getSpecialization() const;
+    int getWorkExperience() const;
 
-Doctor::~Doctor() {}
+    void setSpecialization(const std::string& specialization);
+    void setWorkExperience(int workExperience);
 
-std::string Doctor::getSpecialization() const { return specialization; }
-int Doctor::getWorkExperience() const { return workExperience; }
-
-void Doctor::setSpecialization(const std::string& specialization) { this->specialization = specialization; }
-void Doctor::setWorkExperience(int workExperience) { this->workExperience = workExperience; }
-
-void Doctor::inputFromConsole() {
-    Person::inputFromConsole();
-    std::cout << "Введіть спеціалізацію (без пробілів): ";
-    std::cin >> specialization;
-    std::cout << "Введіть стаж роботи (років): ";
-    std::cin >> workExperience;
-}
-
-void Doctor::displayInfo() const {
-    std::cout << "[Лікар]\n";
-    Person::displayInfo();
-    std::cout << "Спеціалізація: " << specialization << "\n"
-              << "Стаж роботи (років): " << workExperience << "\n"
-              << "----------------------------------------\n";
-}
-
-void Doctor::showAction() const {
-    std::cout << "Лікар " << surname << " " << name
-              << " (спеціалізація: " << specialization
-              << ", стаж: " << workExperience << " р.) проводить прийом пацієнтів.\n";
-}
+    void inputFromConsole() override;
+    void displayInfo() const override;
+    void showAction() const override;
+};
