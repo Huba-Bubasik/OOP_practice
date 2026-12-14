@@ -1,16 +1,11 @@
 #ifndef DOCTOR_H
 #define DOCTOR_H
 
+#include "person.h"
 #include <string>
 
-class Doctor {
+class Doctor : public Person {
 private:
-    int id;
-    std::string surname;
-    std::string name;
-    std::string patronymic;
-    std::string address;
-    std::string phone;
     std::string specialization;
     int workExperience;
 
@@ -21,27 +16,15 @@ public:
            const std::string& phone, const std::string& specialization,
            int workExperience);
     Doctor(const Doctor& other);
-    ~Doctor();
+    ~Doctor() override;
 
-    int getId() const;
-    std::string getSurname() const;
-    std::string getName() const;
-    std::string getPatronymic() const;
-    std::string getAddress() const;
-    std::string getPhone() const;
     std::string getSpecialization() const;
     int getWorkExperience() const;
 
-    void setId(int id);
-    void setSurname(const std::string& surname);
-    void setName(const std::string& name);
-    void setPatronymic(const std::string& patronymic);
-    void setAddress(const std::string& address);
-    void setPhone(const std::string& phone);
     void setSpecialization(const std::string& specialization);
     void setWorkExperience(int workExperience);
 
-    void displayInfo() const;
+    void displayInfo() const override;
 };
 
 #endif // DOCTOR_H
