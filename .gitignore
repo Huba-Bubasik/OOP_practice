@@ -1,0 +1,13 @@
+build/
+.qtcreator/
+*.user
+*.user.*
+*.o
+*.obj
+*.exe
+*.out
+*.app
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
