@@ -14,6 +14,9 @@ find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Sql)
 
 set(PROJECT_SOURCES
     main.cpp
+    appexceptions.h
+    logger.h
+    logger.cpp
     person.h
     person.cpp
     patient.h
