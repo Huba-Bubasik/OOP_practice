@@ -9,8 +9,8 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Sql)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Sql)
 
 set(PROJECT_SOURCES
     main.cpp
@@ -20,6 +20,8 @@ set(PROJECT_SOURCES
     patient.cpp
     doctor.h
     doctor.cpp
+    sqlitedbmanager.h
+    sqlitedbmanager.cpp
     mainwindow.h
     mainwindow.cpp
     mainwindow.ui
@@ -48,7 +50,10 @@ else()
     )
 endif()
 
-target_link_libraries(MDI PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
+target_link_libraries(MDI PRIVATE
+    Qt${QT_VERSION_MAJOR}::Widgets
+    Qt${QT_VERSION_MAJOR}::Sql
+)
 
 set_target_properties(MDI PROPERTIES
     WIN32_EXECUTABLE TRUE

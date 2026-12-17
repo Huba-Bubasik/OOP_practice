@@ -2,8 +2,8 @@
 #define DOCTORLISTDIALOG_H
 
 #include <QDialog>
-#include <QVector>
-#include "doctor.h"
+#include <QSqlDatabase>
+#include <QSqlTableModel>
 
 namespace Ui {
 class DoctorListDialog;
@@ -13,13 +13,16 @@ class DoctorListDialog : public QDialog {
     Q_OBJECT
 
 public:
-    explicit DoctorListDialog(QWidget *parent = nullptr);
+    explicit DoctorListDialog(const QSqlDatabase& db, QWidget *parent = nullptr);
     ~DoctorListDialog();
 
-    void updateList(const QVector<Doctor*>& doctors);
+    void refresh();
 
 private:
+    void setupModel(const QSqlDatabase& db);
+
     Ui::DoctorListDialog *ui;
+    QSqlTableModel *model;
 };
 
 #endif // DOCTORLISTDIALOG_H

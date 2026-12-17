@@ -6,12 +6,12 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>420</width>
-    <height>330</height>
+    <width>440</width>
+    <height>340</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>MDI-додаток: Медичний облік</string>
+   <string>MDI-додаток: Медичний облік (SQLite)</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
@@ -36,7 +36,7 @@
        <set>Qt::AlignCenter</set>
       </property>
       <property name="text">
-       <string>Керування об'єктами Patient та Doctor</string>
+       <string>Керування базою даних SQLite (Patient та Doctor)</string>
       </property>
      </widget>
     </item>
@@ -111,7 +111,7 @@
        <set>Qt::AlignCenter</set>
       </property>
       <property name="text">
-       <string>Збережено об'єктів — Пацієнтів: 0 | Лікарів: 0</string>
+       <string>У базі даних SQLite — Пацієнтів: 0 | Лікарів: 0</string>
       </property>
      </widget>
     </item>
@@ -135,7 +135,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>420</width>
+     <width>440</width>
      <height>22</height>
     </rect>
    </property>

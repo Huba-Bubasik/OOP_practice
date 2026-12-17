@@ -2,9 +2,9 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include <QVector>
 #include "patient.h"
 #include "doctor.h"
+#include "sqlitedbmanager.h"
 #include "patientlistdialog.h"
 #include "doctorlistdialog.h"
 
@@ -31,10 +31,10 @@ private slots:
 
 private:
     void updateStatusLabel();
+    int countRows(const QString& tableName) const;
 
     Ui::MainWindow *ui;
-    QVector<Patient*> patients;
-    QVector<Doctor*> doctors;
+    SqliteDBManager *dbManager;
     PatientListDialog *patientListDialog;
     DoctorListDialog *doctorListDialog;
 };

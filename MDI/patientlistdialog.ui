@@ -6,12 +6,12 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>640</width>
-    <height>300</height>
+    <width>880</width>
+    <height>340</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Список пацієнтів (Patient)</string>
+   <string>Список пацієнтів (Patient) — SQLite</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <property name="spacing">
@@ -32,16 +32,16 @@
    <item>
     <widget class="QLabel" name="titleLabel">
      <property name="text">
-      <string>Створені об'єкти класу Patient:</string>
+      <string>Записи з таблиці Patients (QSqlTableModel + QTableView):</string>
      </property>
     </widget>
    </item>
    <item>
-    <widget class="QListWidget" name="listWidget">
-     <property name="wordWrap">
+    <widget class="QTableView" name="tableView">
+     <property name="alternatingRowColors">
       <bool>true</bool>
      </property>
-     <property name="alternatingRowColors">
+     <property name="sortingEnabled">
       <bool>true</bool>
      </property>
     </widget>
